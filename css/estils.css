@@ -1,0 +1,449 @@
+/* ==========================================================
+   Diego Motos BMW - full d'estils extern
+   Enfocament mobile-first + variables CSS
+   ========================================================== */
+
+:root {
+  --color-fons: #0f1318;
+  --color-superficie: #1a2029;
+  --color-superficie-2: #232b36;
+  --color-text: #e8ecf1;
+  --color-text-suau: #a9b4c2;
+  --color-accent: #4c9aff;
+  --color-accent-fosc: #1f5fbf;
+  --color-vora: #2e3846;
+  --radi: 10px;
+  --ample-max: 1100px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-fons);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: #8cbcff;
+}
+
+:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 3px;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1em; }
+
+/* Enllaç per saltar al contingut (accessibilitat) */
+.salta-contingut {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: #ffd54a;
+  color: #000;
+  padding: 0.6rem 1rem;
+  z-index: 100;
+}
+
+.salta-contingut:focus {
+  left: 0;
+}
+
+.contenidor {
+  width: 100%;
+  max-width: var(--ample-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- Capçalera i navegació ---------- */
+.capcalera {
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-vora);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.capcalera .contenidor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.logo:hover {
+  color: var(--color-text);
+}
+
+.logo img {
+  width: 40px;
+  height: 40px;
+}
+
+.nav-principal ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.nav-principal a {
+  display: block;
+  padding: 0.45rem 0.8rem;
+  border-radius: 6px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav-principal a:hover {
+  background: var(--color-superficie-2);
+}
+
+.nav-principal a[aria-current="page"] {
+  background: var(--color-accent-fosc);
+  color: #fff;
+}
+
+/* ---------- Seccions generals ---------- */
+main section {
+  padding: 3rem 0;
+}
+
+.seccio-alt {
+  background: var(--color-superficie);
+}
+
+.introduccio {
+  color: var(--color-text-suau);
+  max-width: 65ch;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero .etiqueta {
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero figure {
+  margin: 0;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-vora);
+  border-radius: var(--radi);
+  padding: 1rem;
+}
+
+/* ---------- Botons ---------- */
+.boto {
+  display: inline-block;
+  background: var(--color-accent);
+  color: #08101a;
+  font-weight: 700;
+  font-size: 1rem;
+  font-family: inherit;
+  padding: 0.75rem 1.4rem;
+  border: 0;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boto:hover {
+  background: #8cbcff;
+  color: #08101a;
+}
+
+.boto--secundari {
+  background: transparent;
+  color: var(--color-text);
+  border: 2px solid var(--color-accent);
+}
+
+.boto--secundari:hover {
+  background: var(--color-superficie-2);
+  color: var(--color-text);
+}
+
+.grup-botons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Targetes ---------- */
+.graella {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+.targeta {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-vora);
+  border-radius: var(--radi);
+  padding: 1.4rem;
+}
+
+.seccio-alt .targeta {
+  background: var(--color-fons);
+}
+
+.targeta img {
+  margin-bottom: 0.8rem;
+  width: 100%;          /* poner todas las fotos del cuadrado igual de anchas */
+  aspect-ratio: 16 / 9; /* que esten igual de altas*/
+  object-fit: cover;    /* recorta la foto */
+  margin-bottom: 0.8rem;
+}
+
+
+.targeta p:last-child {
+  margin-bottom: 0;
+}
+
+.llista-punts {
+  padding-left: 1.2rem;
+}
+
+.llista-punts li {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Taules ---------- */
+.taula-contenidor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-superficie);
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.75rem 0;
+}
+
+th, td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-vora);
+}
+
+thead th {
+  background: var(--color-accent-fosc);
+  color: #fff;
+}
+
+tbody tr:hover {
+  background: var(--color-superficie-2);
+}
+
+.nota {
+  color: var(--color-text-suau);
+  font-size: 0.9rem;
+}
+
+/* ---------- Formulari ---------- */
+form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 640px;
+}
+
+.camp {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+.obligatori {
+  color: #ffb4a8;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-superficie-2);
+  border: 1px solid #5a6778;
+  border-radius: 6px;
+  padding: 0.65rem 0.8rem;
+}
+
+textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+input:invalid:not(:placeholder-shown):not(:focus),
+textarea:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: #ff8a7a;
+}
+
+.camp-consentiment {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+
+.camp-consentiment input {
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.camp-consentiment label {
+  font-weight: 400;
+}
+
+/* ---------- Peu de pàgina ---------- */
+.peu {
+  background: var(--color-superficie);
+  border-top: 1px solid var(--color-vora);
+  padding: 2.5rem 0 1.5rem;
+  margin-top: 2rem;
+}
+
+.peu-graella {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+.peu h2 {
+  font-size: 1.05rem;
+}
+
+.peu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.peu li {
+  margin-bottom: 0.4rem;
+}
+
+.peu address {
+  font-style: normal;
+}
+
+.peu-legal {
+  border-top: 1px solid var(--color-vora);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  color: var(--color-text-suau);
+  font-size: 0.85rem;
+}
+
+/* ---------- Pàgines de text legal ---------- */
+.text-legal {
+  max-width: 75ch;
+}
+
+.text-legal h2 {
+  margin-top: 2rem;
+}
+
+/* ==========================================================
+   Adaptació a pantalles més grans (responsive)
+   ========================================================== */
+@media (min-width: 640px) {
+  .graella--2,
+  .graella--3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .peu-graella {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .capcalera .contenidor {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .hero {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .graella--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .peu-graella {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+/* Respecta les preferències de moviment reduït */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

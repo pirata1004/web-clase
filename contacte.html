@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacte i cita prèvia | Diego Motos BMW</title>
+  <meta name="description" content="Contacta amb el Diego Motos BMW de Barcelona: demana cita al taller o informació sobre motos BMW d'ocasió. Consulta l'horari i l'adreça.">
+  <meta name="author" content="Diego Motos BMW">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="images/diegomotosbmw.png">
+  <link rel="stylesheet" href="css/estils.css">
+</head>
+<body>
+  <a class="salta-contingut" href="#contingut">Salta al contingut principal</a>
+
+  <header class="capcalera">
+    <div class="contenidor">
+      <a class="logo" href="index.html">
+        <img src="images/diegomotosbmw.png" width="40" height="40" alt="">
+        <span>Diego Motos BMW</span>
+      </a>
+      <nav class="nav-principal" aria-label="Navegació principal">
+        <ul>
+          <li><a href="index.html">Inici</a></li>
+          <li><a href="serveis.html">Serveis i motos</a></li>
+          <li><a href="sobre-nosaltres.html">Sobre nosaltres</a></li>
+          <li><a href="contacte.html" aria-current="page">Contacte</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contingut">
+    <section>
+      <div class="contenidor">
+        <h1>Contacte</h1>
+        <p class="introduccio">Demana cita al taller o pregunta'ns per qualsevol de les nostres motos. Et respondrem en un màxim de 48 hores laborables.</p>
+      </div>
+    </section>
+
+    <section class="seccio-alt" aria-labelledby="titol-formulari">
+      <div class="contenidor">
+        <h2 id="titol-formulari">Envia'ns un missatge</h2>
+        <p class="nota">Els camps marcats amb <span class="obligatori" aria-hidden="true">*</span> són obligatoris.</p>
+
+        <form action="mailto:info@diegomotosbmw.example" method="post" enctype="text/plain">
+          <div class="camp">
+            <label for="nom">Nom <span class="obligatori" aria-hidden="true">*</span></label>
+            <input type="text" id="nom" name="nom" autocomplete="name" required>
+          </div>
+
+          <div class="camp">
+            <label for="correu">Correu electrònic <span class="obligatori" aria-hidden="true">*</span></label>
+            <input type="email" id="correu" name="correu" autocomplete="email" required>
+          </div>
+
+          <div class="camp">
+            <label for="telefon">Telèfon</label>
+            <input type="tel" id="telefon" name="telefon" autocomplete="tel">
+          </div>
+
+          <div class="camp">
+            <label for="motiu">Motiu de la consulta <span class="obligatori" aria-hidden="true">*</span></label>
+            <select id="motiu" name="motiu" required>
+              <option value="">Selecciona una opció</option>
+              <option value="cita">Cita al taller</option>
+              <option value="compra">Informació sobre una moto</option>
+              <option value="pressupost">Demanar pressupost</option>
+              <option value="altres">Altres</option>
+            </select>
+          </div>
+
+          <div class="camp">
+            <label for="missatge">Missatge <span class="obligatori" aria-hidden="true">*</span></label>
+            <textarea id="missatge" name="missatge" required></textarea>
+          </div>
+
+          <div class="camp-consentiment">
+            <input type="checkbox" id="consentiment" name="consentiment" required>
+            <label for="consentiment">He llegit i accepto la <a href="privadesa.html">política de privadesa</a>. <span class="obligatori" aria-hidden="true">*</span></label>
+          </div>
+
+          <div>
+            <button type="submit" class="boto">Envia el missatge</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section aria-labelledby="titol-ubicacio">
+      <div class="contenidor">
+        <h2 id="titol-ubicacio">On som i horari</h2>
+        <div class="graella graella--2">
+          <div class="targeta">
+            <h3>Adreça</h3>
+            <address>
+              Diego Motos BMW<br>
+              Carrer d'Exemple, 12<br>
+              08000 Barcelona<br>
+              Tel. <a href="tel:+34930000000">93 000 00 00</a><br>
+              <a href="mailto:info@diegomotosbmw.example">info@diegomotosbmw.example</a>
+            </address>
+          </div>
+          <div class="taula-contenidor">
+            <table>
+              <caption>Horari d'atenció</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dia</th>
+                  <th scope="col">Horari</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Dilluns a divendres</th><td>9:00 &ndash; 19:00</td></tr>
+                <tr><th scope="row">Dissabte</th><td>10:00 &ndash; 14:00</td></tr>
+                <tr><th scope="row">Diumenge</th><td>Tancat</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="peu">
+    <div class="contenidor">
+      <div class="peu-graella">
+        <div>
+          <h2>Diego Motos BMW</h2>
+          <address>
+            Carrer d'Exemple, 12<br>
+            08000 Barcelona<br>
+            Tel. <a href="tel:+34930000000">93 000 00 00</a><br>
+            <a href="mailto:info@diegomotosbmw.example">info@diegomotosbmw.example</a>
+          </address>
+        </div>
+        <nav aria-label="Enllaços d'interès">
+          <h2>Enllaços</h2>
+          <ul>
+            <li><a href="serveis.html">Serveis i motos</a></li>
+            <li><a href="sobre-nosaltres.html">Sobre nosaltres</a></li>
+            <li><a href="contacte.html">Contacte</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Informació legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="privadesa.html">Política de privadesa</a></li>
+            <li><a href="privadesa.html#galetes">Política de galetes</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
