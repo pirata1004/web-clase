@@ -1,24 +1,29 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
+  <!-- Metadades: codificació, adaptació al mòbil, títol i descripció per als cercadors -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contacte i cita prèvia | Diego Motos BMW</title>
   <meta name="description" content="Contacta amb el Diego Motos BMW de Barcelona: demana cita al taller o informació sobre motos BMW d'ocasió. Consulta l'horari i l'adreça.">
   <meta name="author" content="Diego Motos BMW">
   <meta name="robots" content="index, follow">
+  <!-- Icona de la pestanya (favicon) i full d'estils extern compartit per totes les pàgines -->
   <link rel="icon" href="images/diegomotosbmw.png">
   <link rel="stylesheet" href="css/estils.css">
 </head>
 <body>
+  <!-- Enllaç per saltar al contingut principal (accessibilitat: apareix en prémer Tab) -->
   <a class="salta-contingut" href="#contingut">Salta al contingut principal</a>
 
+  <!-- Capçalera: logo i menú principal (igual a totes les pàgines) -->
   <header class="capcalera">
     <div class="contenidor">
       <a class="logo" href="index.html">
         <img src="images/diegomotosbmw.png" width="40" height="40" alt="">
         <span>Diego Motos BMW</span>
       </a>
+      <!-- Menú principal. aria-current="page" marca la pàgina on som -->
       <nav class="nav-principal" aria-label="Navegació principal">
         <ul>
           <li><a href="index.html">Inici</a></li>
@@ -30,6 +35,7 @@
     </div>
   </header>
 
+  <!-- Contingut principal (l'únic que canvia entre pàgines) -->
   <main id="contingut">
     <section>
       <div class="contenidor">
@@ -38,11 +44,13 @@
       </div>
     </section>
 
+    <!-- Formulari de contacte -->
     <section class="seccio-alt" aria-labelledby="titol-formulari">
       <div class="contenidor">
         <h2 id="titol-formulari">Envia'ns un missatge</h2>
         <p class="nota">Els camps marcats amb <span class="obligatori" aria-hidden="true">*</span> són obligatoris.</p>
 
+        <!-- mailto: obre el programa de correu de l'usuari (no hi ha servidor). Cada label va lligat al seu camp amb for/id -->
         <form action="mailto:info@diegomotosbmw.example" method="post" enctype="text/plain">
           <div class="camp">
             <label for="nom">Nom <span class="obligatori" aria-hidden="true">*</span></label>
@@ -75,6 +83,7 @@
             <textarea id="missatge" name="missatge" required></textarea>
           </div>
 
+          <!-- Consentiment obligatori per al tractament de dades (RGPD) -->
           <div class="camp-consentiment">
             <input type="checkbox" id="consentiment" name="consentiment" required>
             <label for="consentiment">He llegit i accepto la <a href="privadesa.html">política de privadesa</a>. <span class="obligatori" aria-hidden="true">*</span></label>
@@ -87,6 +96,7 @@
       </div>
     </section>
 
+    <!-- Adreça i horari d'atenció -->
     <section aria-labelledby="titol-ubicacio">
       <div class="contenidor">
         <h2 id="titol-ubicacio">On som i horari</h2>
@@ -122,6 +132,7 @@
     </section>
   </main>
 
+  <!-- Peu de pàgina: contacte, enllaços d'interès i informació legal -->
   <footer class="peu">
     <div class="contenidor">
       <div class="peu-graella">

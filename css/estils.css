@@ -1,32 +1,37 @@
-/* ==========================================================
-   Diego Motos BMW - full d'estils extern
-   Enfocament mobile-first + variables CSS
-   ========================================================== */
 
+/* ---------- Variables ----------
+   Valors que es repeteixen a tot el CSS. Es fan servir amb var(--nom).
+   Si es canvia un color aquí, canvia a tota la web. */
 :root {
-  --color-fons: #0f1318;
-  --color-superficie: #1a2029;
-  --color-superficie-2: #232b36;
-  --color-text: #e8ecf1;
-  --color-text-suau: #a9b4c2;
-  --color-accent: #4c9aff;
-  --color-accent-fosc: #1f5fbf;
-  --color-vora: #2e3846;
-  --radi: 10px;
-  --ample-max: 1100px;
+  --color-fons: #0f1318;          /* fons de la pàgina (gairebé negre) */
+  --color-superficie: #1a2029;    /* fons de capçalera, peu i targetes */
+  --color-superficie-2: #232b36;  /* fons en passar el ratolí i dels camps */
+  --color-text: #e8ecf1;          /* text principal (clar) */
+  --color-text-suau: #a9b4c2;     /* text secundari (més apagat) */
+  --color-accent: #4c9aff;        /* blau dels enllaços i botons */
+  --color-accent-fosc: #1f5fbf;   /* blau fosc: pàgina actual i capçalera de taules */
+  --color-vora: #2e3846;          /* color de les vores */
+  --radi: 10px;                   /* arrodoniment de les cantonades */
+  --ample-max: 1100px;            /* amplada màxima del contingut */
   --font: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
 }
 
+/* ---------- Estils base ---------- */
+
+/* L'amplada d'un element inclou el padding i la vora,
+   així un element amb width: 100% no surt del seu contenidor */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Desplaçament suau en clicar un enllaç intern (#contingut, #galetes) */
 html {
   scroll-behavior: smooth;
 }
 
+/* Treu el marge per defecte del navegador i defineix lletra i colors generals */
 body {
   margin: 0;
   font-family: var(--font);
@@ -35,6 +40,7 @@ body {
   background: var(--color-fons);
 }
 
+/* Les imatges mai són més amples que el seu contenidor i no es deformen */
 img {
   max-width: 100%;
   height: auto;
@@ -49,6 +55,7 @@ a:hover {
   color: #8cbcff;
 }
 
+/* Contorn groc quan es navega amb el teclat (accessibilitat) */
 :focus-visible {
   outline: 3px solid #ffd54a;
   outline-offset: 3px;
@@ -59,13 +66,15 @@ h1, h2, h3 {
   margin: 0 0 0.6em;
 }
 
+/* clamp(mínim, preferit, màxim): la mida creix amb l'amplada de la pantalla */
 h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
 h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
 h3 { font-size: 1.2rem; }
 
 p { margin: 0 0 1em; }
 
-/* Enllaç per saltar al contingut (accessibilitat) */
+/* Enllaç per saltar al contingut (accessibilitat).
+   Està amagat fora de la pantalla i apareix quan rep el focus amb Tab. */
 .salta-contingut {
   position: absolute;
   left: -999px;
@@ -80,6 +89,7 @@ p { margin: 0 0 1em; }
   left: 0;
 }
 
+/* Contenidor: limita l'amplada a 1100px i el centra a la pantalla */
 .contenidor {
   width: 100%;
   max-width: var(--ample-max);
@@ -88,6 +98,8 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- Capçalera i navegació ---------- */
+
+/* sticky: la capçalera es queda fixa a dalt en fer scroll */
 .capcalera {
   background: var(--color-superficie);
   border-bottom: 1px solid var(--color-vora);
@@ -96,6 +108,7 @@ p { margin: 0 0 1em; }
   z-index: 50;
 }
 
+/* Al mòbil, el logo i el menú van un sota l'altre (column) */
 .capcalera .contenidor {
   display: flex;
   flex-direction: column;
@@ -104,6 +117,7 @@ p { margin: 0 0 1em; }
   padding-bottom: 0.75rem;
 }
 
+/* Logo: imatge i nom alineats en una fila */
 .logo {
   display: flex;
   align-items: center;
@@ -123,12 +137,13 @@ p { margin: 0 0 1em; }
   height: 40px;
 }
 
+/* Menú: treu els punts de la llista i posa els enllaços en fila */
 .nav-principal ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: wrap;   /* si no caben, passen a la línia següent */
   gap: 0.25rem 0.5rem;
 }
 
@@ -144,6 +159,7 @@ p { margin: 0 0 1em; }
   background: var(--color-superficie-2);
 }
 
+/* Marca en blau l'enllaç de la pàgina on som (aria-current="page" a l'HTML) */
 .nav-principal a[aria-current="page"] {
   background: var(--color-accent-fosc);
   color: #fff;
@@ -154,22 +170,27 @@ main section {
   padding: 3rem 0;
 }
 
+/* Secció amb un fons una mica més clar, per alternar franges */
 .seccio-alt {
   background: var(--color-superficie);
 }
 
+/* Paràgraf d'introducció: color més suau i línies no gaire llargues */
 .introduccio {
   color: var(--color-text-suau);
-  max-width: 65ch;
+  max-width: 65ch;   /* uns 65 caràcters per línia, més fàcil de llegir */
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (bloc de presentació d'Inici i Sobre nosaltres) ---------- */
+
+/* Graella amb el text i la imatge. Al mòbil, una sola columna. */
 .hero {
   display: grid;
   gap: 2rem;
   align-items: center;
 }
 
+/* Etiqueta petita en majúscules sobre el títol */
 .hero .etiqueta {
   color: var(--color-accent);
   text-transform: uppercase;
@@ -178,6 +199,7 @@ main section {
   font-weight: 600;
 }
 
+/* Marc de la imatge del hero */
 .hero figure {
   margin: 0;
   background: var(--color-superficie);
@@ -186,7 +208,8 @@ main section {
   padding: 1rem;
 }
 
-/* ---------- Botons ---------- */
+/* ---------- Botons ----------
+   S'apliquen a enllaços <a> perquè semblin botons. */
 .boto {
   display: inline-block;
   background: var(--color-accent);
@@ -206,6 +229,7 @@ main section {
   color: #08101a;
 }
 
+/* Variant del botó: només vora, sense fons (class="boto boto--secundari") */
 .boto--secundari {
   background: transparent;
   color: var(--color-text);
@@ -217,6 +241,7 @@ main section {
   color: var(--color-text);
 }
 
+/* Agrupa diversos botons en fila, amb espai entre ells */
 .grup-botons {
   display: flex;
   flex-wrap: wrap;
@@ -224,6 +249,9 @@ main section {
 }
 
 /* ---------- Targetes ---------- */
+
+/* Graella de targetes. Al mòbil, 1 columna (1fr = tot l'espai disponible).
+   A les media queries del final passa a 2 o 3 columnes. */
 .graella {
   display: grid;
   gap: 1.25rem;
@@ -237,19 +265,21 @@ main section {
   padding: 1.4rem;
 }
 
+/* Dins d'una secció amb fons clar, la targeta fa servir el fons fosc
+   perquè es distingeixi */
 .seccio-alt .targeta {
   background: var(--color-fons);
 }
 
+/* Totes les fotos de les targetes amb la mateixa mida */
 .targeta img {
-  margin-bottom: 0.8rem;
-  width: 100%;          /* poner todas las fotos del cuadrado igual de anchas */
-  aspect-ratio: 16 / 9; /* que esten igual de altas*/
-  object-fit: cover;    /* recorta la foto */
+  width: 100%;          /* totes igual d'amples */
+  aspect-ratio: 16 / 9; /* totes igual d'altes (proporció 16:9) */
+  object-fit: cover;    /* retalla la foto en lloc de deformar-la */
   margin-bottom: 0.8rem;
 }
 
-
+/* L'últim paràgraf de la targeta no deixa espai a sota */
 .targeta p:last-child {
   margin-bottom: 0;
 }
@@ -263,16 +293,19 @@ main section {
 }
 
 /* ---------- Taules ---------- */
+
+/* Si la taula no cap al mòbil, apareix una barra de desplaçament horitzontal */
 .taula-contenidor {
   overflow-x: auto;
 }
 
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: collapse;   /* una sola línia entre cel·les */
   background: var(--color-superficie);
 }
 
+/* Títol de la taula */
 caption {
   text-align: left;
   font-weight: 700;
@@ -285,27 +318,33 @@ th, td {
   border-bottom: 1px solid var(--color-vora);
 }
 
+/* Fila de capçalera en blau */
 thead th {
   background: var(--color-accent-fosc);
   color: #fff;
 }
 
+/* Ressalta la fila en passar-hi el ratolí */
 tbody tr:hover {
   background: var(--color-superficie-2);
 }
 
+/* Text petit i suau (notes, data d'actualització) */
 .nota {
   color: var(--color-text-suau);
   font-size: 0.9rem;
 }
 
 /* ---------- Formulari ---------- */
+
+/* Els camps un sota l'altre, amb espai entre ells */
 form {
   display: grid;
   gap: 1.1rem;
   max-width: 640px;
 }
 
+/* Cada camp: el label a sobre i l'input a sota */
 .camp {
   display: grid;
   gap: 0.35rem;
@@ -315,15 +354,17 @@ label {
   font-weight: 600;
 }
 
+/* Asterisc dels camps obligatoris */
 .obligatori {
   color: #ffb4a8;
 }
 
+/* Aspecte comú dels camps del formulari */
 input,
 select,
 textarea {
   width: 100%;
-  font: inherit;
+  font: inherit;   /* mateixa lletra que la resta de la pàgina */
   color: var(--color-text);
   background: var(--color-superficie-2);
   border: 1px solid #5a6778;
@@ -331,16 +372,19 @@ textarea {
   padding: 0.65rem 0.8rem;
 }
 
+/* El missatge és més alt i només es pot estirar en vertical */
 textarea {
   min-height: 9rem;
   resize: vertical;
 }
 
+/* Vora vermella als camps no vàlids quan no s'estan editant */
 input:invalid:not(:placeholder-shown):not(:focus),
 textarea:invalid:not(:placeholder-shown):not(:focus) {
   border-color: #ff8a7a;
 }
 
+/* Casella de consentiment i el seu text en una fila */
 .camp-consentiment {
   display: flex;
   gap: 0.7rem;
@@ -351,7 +395,7 @@ textarea:invalid:not(:placeholder-shown):not(:focus) {
   width: 1.3rem;
   height: 1.3rem;
   margin-top: 0.2rem;
-  flex-shrink: 0;
+  flex-shrink: 0;   /* la casella no es fa més petita si el text és llarg */
 }
 
 .camp-consentiment label {
@@ -366,6 +410,7 @@ textarea:invalid:not(:placeholder-shown):not(:focus) {
   margin-top: 2rem;
 }
 
+/* Columnes del peu. Al mòbil, una sola columna. */
 .peu-graella {
   display: grid;
   gap: 1.5rem;
@@ -376,6 +421,7 @@ textarea:invalid:not(:placeholder-shown):not(:focus) {
   font-size: 1.05rem;
 }
 
+/* Llistes d'enllaços sense punts */
 .peu ul {
   list-style: none;
   padding: 0;
@@ -386,10 +432,12 @@ textarea:invalid:not(:placeholder-shown):not(:focus) {
   margin-bottom: 0.4rem;
 }
 
+/* <address> es mostra en cursiva per defecte: la traiem */
 .peu address {
   font-style: normal;
 }
 
+/* Avís legal a la part de baix del peu */
 .peu-legal {
   border-top: 1px solid var(--color-vora);
   margin-top: 1.5rem;
@@ -399,6 +447,8 @@ textarea:invalid:not(:placeholder-shown):not(:focus) {
 }
 
 /* ---------- Pàgines de text legal ---------- */
+
+/* Línies no gaire llargues perquè el text sigui fàcil de llegir */
 .text-legal {
   max-width: 75ch;
 }
@@ -410,38 +460,48 @@ textarea:invalid:not(:placeholder-shown):not(:focus) {
 /* ==========================================================
    Adaptació a pantalles més grans (responsive)
    ========================================================== */
+
+/* Tauleta: a partir de 640px d'amplada */
 @media (min-width: 640px) {
+  /* Targetes en 2 columnes */
   .graella--2,
   .graella--3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Peu en 2 columnes */
   .peu-graella {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
+/* Ordinador: a partir de 900px d'amplada */
 @media (min-width: 900px) {
+  /* Logo a l'esquerra i menú a la dreta, a la mateixa fila */
   .capcalera .contenidor {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
   }
 
+  /* Hero en 2 columnes: text (una mica més ample) i imatge */
   .hero {
     grid-template-columns: 1.1fr 1fr;
   }
 
+  /* Les graelles de 3 passen a 3 columnes */
   .graella--3 {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  /* Peu en 3 columnes: la primera el doble d'ampla */
   .peu-graella {
     grid-template-columns: 2fr 1fr 1fr;
   }
 }
 
-/* Respecta les preferències de moviment reduït */
+/* Si l'usuari ha demanat menys animacions al sistema,
+   es treu el desplaçament suau */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

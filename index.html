@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
+  <!-- Metadades: codificació, adaptació al mòbil, títol i descripció per als cercadors -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Diego Motos BMW | Taller i venda de motos BMW a Barcelona</title>
   <meta name="description" content="Diego Motos BMW: taller especialitzat i venda de motos BMW d'ocasió a Barcelona. Revisions, manteniment i motos certificades amb garantia.">
   <meta name="author" content="Diego Motos BMW">
   <meta name="robots" content="index, follow">
+  <!-- Icona de la pestanya (favicon) i full d'estils extern compartit per totes les pàgines -->
   <link rel="icon" href="images/diegomotosbmw.png">
   <link rel="stylesheet" href="css/estils.css">
   <!-- Dades estructurades (Schema.org): informació del negoci per als cercadors -->
@@ -46,14 +48,17 @@
   </script>
 </head>
 <body>
+  <!-- Enllaç per saltar al contingut principal (accessibilitat: apareix en prémer Tab) -->
   <a class="salta-contingut" href="#contingut">Salta al contingut principal</a>
 
+  <!-- Capçalera: logo i menú principal (igual a totes les pàgines) -->
   <header class="capcalera">
     <div class="contenidor">
       <a class="logo" href="index.html">
         <img src="images/diegomotosbmw.png" width="40" height="40" alt="">
         <span>Diego Motos BMW</span>
       </a>
+      <!-- Menú principal. aria-current="page" marca la pàgina on som -->
       <nav class="nav-principal" aria-label="Navegació principal">
         <ul>
           <li><a href="index.html" aria-current="page">Inici</a></li>
@@ -65,8 +70,10 @@
     </div>
   </header>
 
+  <!-- Contingut principal (l'únic que canvia entre pàgines) -->
   <main id="contingut">
     <section>
+      <!-- Hero: presentació del negoci amb botons i imatge -->
       <div class="contenidor hero">
         <div>
           <p class="etiqueta">Especialistes en motos BMW</p>
@@ -83,6 +90,7 @@
       </div>
     </section>
 
+    <!-- Què fem: tres targetes amb foto -->
     <section class="seccio-alt" aria-labelledby="titol-destacats">
       <div class="contenidor">
         <h2 id="titol-destacats">Què fem al Diego Motos BMW</h2>
@@ -106,6 +114,7 @@
       </div>
     </section>
 
+    <!-- Per què triar-nos: llista d'avantatges -->
     <section aria-labelledby="titol-per-que">
       <div class="contenidor">
         <h2 id="titol-per-que">Per què triar-nos</h2>
@@ -120,6 +129,7 @@
     </section>
   </main>
 
+  <!-- Peu de pàgina: contacte, enllaços d'interès i informació legal -->
   <footer class="peu">
     <div class="contenidor">
       <div class="peu-graella">

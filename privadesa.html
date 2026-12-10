@@ -1,24 +1,29 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
+  <!-- Metadades: codificació, adaptació al mòbil, títol i descripció per als cercadors -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Política de privadesa i galetes | Diego Motos BMW</title>
   <meta name="description" content="Informació sobre el tractament de dades personals i l'ús de galetes al lloc web del Diego Motos BMW, d'acord amb el RGPD i la LOPDGDD.">
   <meta name="author" content="Diego Motos BMW">
   <meta name="robots" content="noindex, follow">
+  <!-- Icona de la pestanya (favicon) i full d'estils extern compartit per totes les pàgines -->
   <link rel="icon" href="images/diegomotosbmw.png">
   <link rel="stylesheet" href="css/estils.css">
 </head>
 <body>
+  <!-- Enllaç per saltar al contingut principal (accessibilitat: apareix en prémer Tab) -->
   <a class="salta-contingut" href="#contingut">Salta al contingut principal</a>
 
+  <!-- Capçalera: logo i menú principal (igual a totes les pàgines) -->
   <header class="capcalera">
     <div class="contenidor">
       <a class="logo" href="index.html">
         <img src="images/diegomotosbmw.png" width="40" height="40" alt="">
         <span>Diego Motos BMW</span>
       </a>
+      <!-- Menú principal. aria-current="page" marca la pàgina on som -->
       <nav class="nav-principal" aria-label="Navegació principal">
         <ul>
           <li><a href="index.html">Inici</a></li>
@@ -30,6 +35,7 @@
     </div>
   </header>
 
+  <!-- Contingut principal (l'únic que canvia entre pàgines) -->
   <main id="contingut">
     <section>
       <div class="contenidor text-legal">
@@ -54,12 +60,14 @@
         <h2>6. Drets</h2>
         <p>Pots exercir els drets d'accés, rectificació, supressió, oposició, limitació del tractament i portabilitat escrivint a <a href="mailto:info@diegomotosbmw.example">info@diegomotosbmw.example</a>. També pots retirar el consentiment en qualsevol moment i presentar una reclamació davant l'Autoritat Catalana de Protecció de Dades (APDCAT) o l'Agència Espanyola de Protecció de Dades (AEPD).</p>
 
+        <!-- id="galetes": destí de l'enllaç "Política de galetes" del peu -->
         <h2 id="galetes">7. Política de galetes</h2>
         <p>Les galetes són petits fitxers que s'emmagatzemen al teu dispositiu. Aquest lloc web <strong>no utilitza cap galeta</strong> ni cap altre tipus d'emmagatzematge al navegador, ni eines d'analítica o de màrqueting. Per això no es mostra cap bàner de consentiment.</p>
       </div>
     </section>
   </main>
 
+  <!-- Peu de pàgina: contacte, enllaços d'interès i informació legal -->
   <footer class="peu">
     <div class="contenidor">
       <div class="peu-graella">
