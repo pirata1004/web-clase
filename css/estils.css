@@ -91,7 +91,6 @@ p { margin: 0 0 1em; }
 
 /* Contenidor: limita l'amplada a 1100px i el centra a la pantalla */
 .contenidor {
-  width: 100%;
   max-width: var(--ample-max);
   margin: 0 auto;
   padding: 0 1.25rem;
@@ -122,12 +121,13 @@ p { margin: 0 0 1em; }
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--color-text);
   text-decoration: none;
   font-weight: 700;
   font-size: 1.25rem;
 }
 
+/* El logo no canvia de color en passar el ratolí */
+.logo,
 .logo:hover {
   color: var(--color-text);
 }
@@ -137,11 +137,16 @@ p { margin: 0 0 1em; }
   height: 40px;
 }
 
-/* Menú: treu els punts de la llista i posa els enllaços en fila */
-.nav-principal ul {
+/* Llistes sense punts ni marges: menú i peu */
+.nav-principal ul,
+.peu ul {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+/* Menú: els enllaços en fila */
+.nav-principal ul {
   display: flex;
   flex-wrap: wrap;   /* si no caben, passen a la línia següent */
   gap: 0.25rem 0.5rem;
@@ -199,12 +204,9 @@ main section {
   font-weight: 600;
 }
 
-/* Marc de la imatge del hero */
+/* Marc de la imatge del hero (el fons i la vora són els de .targeta) */
 .hero figure {
   margin: 0;
-  background: var(--color-superficie);
-  border: 1px solid var(--color-vora);
-  border-radius: var(--radi);
   padding: 1rem;
 }
 
@@ -226,12 +228,12 @@ main section {
 
 .boto:hover {
   background: #8cbcff;
-  color: #08101a;
+  color: #08101a;   /* evita el color de a:hover */
 }
 
 /* Variant del botó: només vora, sense fons (class="boto boto--secundari") */
 .boto--secundari {
-  background: transparent;
+  background: none;
   color: var(--color-text);
   border: 2px solid var(--color-accent);
 }
@@ -250,18 +252,21 @@ main section {
 
 /* ---------- Targetes ---------- */
 
-/* Graella de targetes. Al mòbil, 1 columna (1fr = tot l'espai disponible).
+/* Graella de targetes. Al mòbil, 1 columna (per defecte).
    A les media queries del final passa a 2 o 3 columnes. */
 .graella {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: 1fr;
 }
 
-.targeta {
+.targeta,
+.hero figure {
   background: var(--color-superficie);
   border: 1px solid var(--color-vora);
   border-radius: var(--radi);
+}
+
+.targeta {
   padding: 1.4rem;
 }
 
@@ -288,7 +293,8 @@ main section {
   padding-left: 1.2rem;
 }
 
-.llista-punts li {
+.llista-punts li,
+.peu li {
   margin-bottom: 0.4rem;
 }
 
@@ -378,9 +384,8 @@ textarea {
   resize: vertical;
 }
 
-/* Vora vermella als camps no vàlids quan no s'estan editant */
-input:invalid:not(:placeholder-shown):not(:focus),
-textarea:invalid:not(:placeholder-shown):not(:focus) {
+/* Vora vermella als camps no vàlids, només després que l'usuari els hagi tocat */
+:user-invalid {
   border-color: #ff8a7a;
 }
 
@@ -414,36 +419,15 @@ textarea:invalid:not(:placeholder-shown):not(:focus) {
 .peu-graella {
   display: grid;
   gap: 1.5rem;
-  grid-template-columns: 1fr;
 }
 
 .peu h2 {
   font-size: 1.05rem;
 }
 
-/* Llistes d'enllaços sense punts */
-.peu ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.peu li {
-  margin-bottom: 0.4rem;
-}
-
 /* <address> es mostra en cursiva per defecte: la traiem */
 .peu address {
   font-style: normal;
-}
-
-/* Avís legal a la part de baix del peu */
-.peu-legal {
-  border-top: 1px solid var(--color-vora);
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  color: var(--color-text-suau);
-  font-size: 0.85rem;
 }
 
 /* ---------- Pàgines de text legal ---------- */
@@ -463,13 +447,9 @@ textarea:invalid:not(:placeholder-shown):not(:focus) {
 
 /* Tauleta: a partir de 640px d'amplada */
 @media (min-width: 640px) {
-  /* Targetes en 2 columnes */
+  /* Targetes i peu en 2 columnes */
   .graella--2,
-  .graella--3 {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* Peu en 2 columnes */
+  .graella--3,
   .peu-graella {
     grid-template-columns: repeat(2, 1fr);
   }

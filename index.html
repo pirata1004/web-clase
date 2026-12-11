@@ -11,41 +11,6 @@
   <!-- Icona de la pestanya (favicon) i full d'estils extern compartit per totes les pàgines -->
   <link rel="icon" href="images/diegomotosbmw.png">
   <link rel="stylesheet" href="css/estils.css">
-  <!-- Dades estructurades (Schema.org): informació del negoci per als cercadors -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": ["MotorcycleDealer", "MotorcycleRepair"],
-    "name": "Diego Motos BMW",
-    "description": "Taller especialitzat i venda de motos BMW d'ocasió a Barcelona.",
-    "url": "https://www.diegomotosbmw.example/",
-    "logo": "https://www.diegomotosbmw.example/images/diegomotosbmw.png",
-    "image": "https://www.diegomotosbmw.example/images/1000rr.jpg",
-    "telephone": "+34930000000",
-    "email": "info@diegomotosbmw.example",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Carrer d'Exemple, 12",
-      "addressLocality": "Barcelona",
-      "postalCode": "08000",
-      "addressCountry": "ES"
-    },
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "19:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "10:00",
-        "closes": "14:00"
-      }
-    ]
-  }
-  </script>
 </head>
 <body>
   <!-- Enllaç per saltar al contingut principal (accessibilitat: apareix en prémer Tab) -->
@@ -133,14 +98,19 @@
   <footer class="peu">
     <div class="contenidor">
       <div class="peu-graella">
-        <div>
-          <h2>Diego Motos BMW</h2>
+        <!-- Metadades del negoci amb el microformat hCard (classes vcard, fn, org, adr, tel, email...) -->
+        <div class="vcard">
+          <h2 class="fn org">Diego Motos BMW</h2>
           <address>
-            Carrer d'Exemple, 12<br>
-            08000 Barcelona<br>
-            Tel. <a href="tel:+34930000000">93 000 00 00</a><br>
-            <a href="mailto:info@diegomotosbmw.example">info@diegomotosbmw.example</a>
+            <span class="adr">
+              <span class="street-address">Carrer d'Exemple, 12</span><br>
+              <span class="postal-code">08000</span> <span class="locality">Barcelona</span>
+              <span class="country-name" hidden>Espanya</span>
+            </span><br>
+            Tel. <a class="tel" href="tel:+34930000000">93 000 00 00</a><br>
+            <a class="email" href="mailto:info@diegomotosbmw.example">info@diegomotosbmw.example</a>
           </address>
+          <a class="url" href="https://www.diegomotosbmw.example/" hidden>diegomotosbmw.example</a>
         </div>
         <nav aria-label="Enllaços d'interès">
           <h2>Enllaços</h2>
