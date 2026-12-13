@@ -3,3 +3,7 @@
 pagina web
 
 [https://pirata1004.github.io/web-clase/](https://pirata1004.github.io/web-clase/)
+
+video
+
+[drive.google.com/file/d/1--KBW7Iok7GpipjOqnxipdEb8gPtkB9z/view?usp=sharing](https://drive.google.com/file/d/1--KBW7Iok7GpipjOqnxipdEb8gPtkB9z/view?usp=sharing)
