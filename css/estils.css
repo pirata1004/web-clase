@@ -441,9 +441,7 @@ textarea {
   margin-top: 2rem;
 }
 
-/* ==========================================================
-   Adaptació a pantalles més grans (responsive)
-   ========================================================== */
+/*  Adaptació a pantalles més grans (responsive)    */
 
 /* Tauleta: a partir de 640px d'amplada */
 @media (min-width: 640px) {
@@ -455,7 +453,7 @@ textarea {
   }
 }
 
-/* Ordinador: a partir de 900px d'amplada */
+/* Ordinador: a partir de 900px  */
 @media (min-width: 900px) {
   /* Logo a l'esquerra i menú a la dreta, a la mateixa fila */
   .capcalera .contenidor {
